@@ -1,10 +1,27 @@
-/* The site's one script, on every page. It only changes the page: nothing is stored, and the one thing
+/* The site's one script, on every page. It only changes the page: the one thing it keeps is the dark/light choice, in this browser, and the one thing
    ever sent -- the release-list form on download.html -- goes through js/qw.js to this site's own /api/,
    exactly as on the old download page. Without it every page reads the same: all content visible, clips
    paused on their first frame with their controls, the gallery scrolled by hand. */
 (function () {
   var root = document.documentElement;
   root.classList.add('v2-js');
+  // The dark / light switch. The page is light until the visitor picks dark; the choice is kept in this browser
+  // only (one word under one key), and applied here, in the head, so a page never flashes the other colours.
+  var THEME_KEY = 'ashtalok-theme';
+  try { if (localStorage.getItem('ashtalok-theme') === 'dark') root.setAttribute('data-theme', 'dark'); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    var modeBtn = document.querySelector('[data-mode]');
+    if (!modeBtn) return;
+    var sync = function () { modeBtn.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false'); };
+    sync();
+    modeBtn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') !== 'dark';
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      try { localStorage.setItem('ashtalok-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      sync();
+    });
+  });
+
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   // The place the address named on arrival: js/qw.js takes the fragment off the address bar at once on
   // the download page (for emailed tokens), so it is noted here first.

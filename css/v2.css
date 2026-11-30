@@ -613,3 +613,15 @@ a.plat:active { transform: scale(0.98); }
 @media print {
   .v2-nav, .v2-local, .gallery .g-nav, .wf-toggle { display: none; }
 }
+
+/* The dark / light switch: a sun on the horizon by day, a moon under the dome at night. */
+.v2-mode { flex: none; width: 64px; height: 44px; padding: 0; border-radius: var(--radius-pill); border: 1.5px solid var(--line); background: var(--surface); display: grid; place-items: center; cursor: pointer; }
+.v2-mode:hover { background: var(--surface-2); }
+.v2-dome { position: relative; box-sizing: content-box; width: 26px; height: 13px; border-radius: 26px 26px 0 0; background: var(--amber); border-bottom: 2px solid var(--ink-2); transition: background-color 300ms ease; }
+.v2-dome::before { content: ""; position: absolute; left: 6px; top: 3px; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset -3px -1px 0 0 var(--ink); opacity: 0; transition: opacity 300ms ease; }
+:root[data-theme="dark"] .v2-dome { background: var(--night); }
+:root[data-theme="dark"] .v2-dome::before { opacity: 1; }
+@media (max-width: 900px) { .v2-mode { width: 52px; height: 40px; } }
+/* The painted paper is a light-theme backdrop; dark has none, and the hero's text reads on the page itself. */
+:root[data-theme="dark"] body::before { display: none; }
+:root[data-theme="dark"] body { background: var(--ground); }
