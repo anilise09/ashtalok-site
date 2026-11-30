@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encrypted DNS, and why AshtaLok never falls back to plain DNS by itself · AshtaLok blog</title>
+<meta name="description" content="Allowed lookups go out encrypted. Plain DNS is only used if you switch it on, with a warning while it is in use.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AshtaLok">
+<meta property="og:title" content="Encrypted DNS, and why AshtaLok never falls back to plain DNS by itself · AshtaLok blog">
+<meta property="og:description" content="Allowed lookups go out encrypted. Plain DNS is only used if you switch it on, with a warning while it is in use.">
+<meta property="og:image" content="https://ashtalok.ashtadeep.com/assets/brand/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The AshtaLok logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/v2-mascot.css">
+<script src="js/v2.js"></script>
+<script src="js/rook.js" defer></script>
+</head>
+<body>
+<a class="v2-skip" href="#main">Skip to content</a>
+<header class="v2-nav">
+  <nav class="v2-nav-in" aria-label="Main">
+    <a class="v2-brand" href="index.html"><img src="assets/logo-symbol.png" alt="" width="24" height="24"><span>Ashta<span class="w">Lok</span></span></a>
+    <ul class="v2-links"><li><a href="android.html">Android</a></li><li><a href="browser-extension.html">Extension</a></li><li><a href="desktop.html">Windows</a></li><li><a href="iphone.html">iPhone</a></li><li><a href="passwords.html">Passwords</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="help.html">Help</a></li></ul>
+    <div class="v2-nav-cta"><button class="v2-mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode" data-mode><span class="v2-dome" aria-hidden="true"></span></button><a class="company" href="https://ashtadeep.com/">Ashtadeep</a><time class="v2-clock" aria-hidden="true"></time></div>
+    <details class="v2-menu">
+      <summary aria-label="Menu"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <div class="v2-menu-panel"><a href="android.html">Android</a><a href="browser-extension.html">Extension</a><a href="desktop.html">Windows</a><a href="iphone.html">iPhone</a><a href="passwords.html">Passwords</a><a href="pricing.html">Pricing</a><a href="help.html">Help</a><a href="blog.html">Blog</a><a href="https://ashtadeep.com/">Ashtadeep</a></div>
+    </details>
+  </nav>
+</header>
+<main id="main">
+<article aria-labelledby="post-title">
+  <section class="hero page-hero" style="padding-bottom:24px">
+    <div class="wrap" style="max-width:780px;text-align:left">
+    <div class="mascot-slot" data-pose="neutral"><img src="assets/mascot/rook.webp" alt="" width="200" height="250"></div>
+      <p class="eyebrow"><a href="blog.html">Blog</a> · Privacy</p>
+      <h1 class="d2" id="post-title">Encrypted DNS, and why AshtaLok never falls back to plain DNS by itself</h1>
+      <p class="post-meta">The AshtaLok team · <time datetime="2026-11-30">30 November 2026</time> · 3 min read</p>
+    </div>
+  </section>
+  <section class="sec tight" style="padding-top:8px"><div class="wrap"><div class="post">
+          <p class="lead" style="margin:0 0 8px">Every site and app starts with a lookup. If that lookup travels unencrypted, anyone on the network can read where you are going. AshtaLok sends allowed lookups encrypted.</p>
+          <h2>What AshtaLok does</h2>
+          <p>A name on a block list gets no answer, so the ad never loads. Every other lookup goes out over encrypted DNS: DNS over HTTPS to Cloudflare, or over TLS to Quad9. If one provider doesn't answer, AshtaLok switches to the other.</p>
+
+          <h2>The rule we keep</h2>
+          <p>AshtaLok does not quietly drop to plain DNS when encrypted DNS fails. Plain, unencrypted DNS is used only if you switch it on yourself, and the app shows a warning while it is in use.</p>
+          <p>Why: a silent fallback would keep things working and quietly give up the thing you installed it for. We'd rather tell you.</p>
+
+          <h2>What we are still checking</h2>
+          <p>Home Wi-Fi, mobile data and networks with a sign-in page behave differently. Testing on those networks is part of the final round. See <a href="blog-testing-on-real-phones.html">where testing stands</a>.</p>
+
+          <h2>What this does not cover</h2>
+          <p>A few apps use their own encrypted DNS or fixed addresses and skip the phone's lookup, so AshtaLok can't block them by name. <a href="blog-what-dns-blocking-can-and-cant-do.html">More on the limits of DNS blocking.</a></p>
+        </div></div></section>
+</article>
+</main>
+<footer class="v2-foot site-footer">
+  <div class="wrap-wide">
+    <div class="v2-foot-cols">
+      <div>
+        <a class="v2-brand" href="index.html"><img src="assets/logo-symbol.png" alt="" width="24" height="24"><span>Ashta<span class="w">Lok</span></span></a>
+        <p>Ads stop at the wall. Decided on your device.</p>
+      </div>
+      <div><h2>Products</h2><ul><li><a href="android.html">Android</a></li><li><a href="browser-extension.html">Browser extension</a></li><li><a href="desktop.html">Windows</a></li><li><a href="iphone.html">iPhone and iPad</a></li><li><a href="passwords.html">Password manager</a></li></ul></div>
+      <div><h2>Support</h2><ul><li><a href="help.html">Help center</a></li><li><a href="welcome.html">Getting started</a></li><li><a href="help.html#report">Report a problem</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h2>Account</h2><ul><li><a href="pricing.html">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
+      <div><h2>This site</h2><ul><li><a href="products.html">All products</a></li></ul></div><div><h2>Ashtadeep</h2><ul><li><a href="https://ashtadeep.com/">About Ashtadeep</a></li><li><a href="https://ashtadeep.com/#apps">More Ashtadeep apps</a></li></ul></div>
+    </div>
+    <p class="fine">© 2026 AshtaLok. This website runs no analytics or trackers and loads nothing from other companies. It sets no cookies unless you sign in, and then only the one that keeps you signed in.</p>
+    <p class="fine">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Android is a trademark of Google LLC; the other product names here are their owners' trademarks, and AshtaLok is not affiliated with them.</p>
+  </div>
+</footer>
+</body>
+</html>
