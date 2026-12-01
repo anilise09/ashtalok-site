@@ -346,6 +346,11 @@
 .page-hero .mascot-slot { position: absolute; right: 0; top: 0; z-index: 1; }
 .page-hero .wrap > :not(.mascot-slot) { position: relative; z-index: 2; }
 @media (max-width: 1180px) { .page-hero .mascot-slot { width: 150px; } }
+/* Rook is placed absolutely, so on a short hero (blog index, products, pricing) he is taller than the hero and its
+   overflow: hidden, which he needs while he walks, cut his feet off. The hero is at least as tall as his walking clip
+   (190 px wide: 246 px tall; 150 px wide: 194 px tall). Below 901 px he stands in the flow and needs nothing. */
+@media (min-width: 901px) { .page-hero .wrap { min-height: 248px; } }
+@media (min-width: 901px) and (max-width: 1180px) { .page-hero .wrap { min-height: 198px; } }
 /* Narrow screens: a small Rook above the headline, never beside it. */
 @media (max-width: 900px) {
   .page-hero .mascot-slot { position: relative; right: auto; top: auto; width: 108px; margin: 0 auto 10px; }
