@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Where Android testing stands · AshtaLok blog</title>
-<meta name="description" content="A development update: what we're testing on a Samsung Galaxy and Android 14 to 17 emulators before AshtaLok is released.">
+<title>Getting ready for AshtaLok on Android · AshtaLok blog</title>
+<meta name="description" content="Learn about AshtaLok permissions, protection levels and official Android availability.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AshtaLok">
-<meta property="og:title" content="Where Android testing stands · AshtaLok blog">
-<meta property="og:description" content="A development update: what we're testing on a Samsung Galaxy and Android 14 to 17 emulators before AshtaLok is released.">
+<meta property="og:title" content="Getting ready for AshtaLok on Android · AshtaLok blog">
+<meta property="og:description" content="Understand AshtaLok permissions, protection levels and official Android availability.">
 <meta property="og:image" content="https://ashtalok.ashtadeep.com/assets/brand/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,48 +40,27 @@
   <section class="hero page-hero" style="padding-bottom:24px">
     <div class="wrap" style="max-width:780px;text-align:left">
     <div class="mascot-slot" data-pose="neutral"><img src="assets/mascot/rook.webp" alt="" width="200" height="250"></div>
-      <p class="eyebrow"><a href="blog.html">Blog</a> · Testing</p>
-      <h1 class="d2" id="post-title">Where Android testing stands</h1>
+      <p class="eyebrow"><a href="blog.html">Blog</a> · Android guide</p>
+      <h1 class="d2" id="post-title">Getting ready for AshtaLok on Android</h1>
       <p class="post-meta">The AshtaLok team · <time datetime="2026-09-22">22 September 2026</time> · Updated <time datetime="2026-11-30">30 November 2026</time> · 4 min read</p>
     </div>
   </section>
   <section class="sec tight" style="padding-top:8px"><div class="wrap"><div class="post">
-          <p class="lead" style="margin:0 0 8px">AshtaLok for Android is in its last round of testing. This is where it stands, what we're checking, and why there still isn't a release date.</p>
-
-          <h2>Where we're testing</h2>
-          <ul>
-            <li><b>A real Android phone.</b> Phone makers add their own battery management and settings on top of Android, which is exactly the kind of thing that can stop a background app without warning.</li>
-            <li><b>Android 14, 15, 16 and 17 emulators.</b> These let us check each of those versions, at different screen sizes and font sizes, and repeat the same steps many times.</li>
-          </ul>
-          <p>Emulators are useful, but they aren't phones. They don't have a phone maker's battery rules, a real mobile network or a user switching apps. That's why a release waits for the real devices.</p>
-
-          <h2>What we're checking</h2>
-          <h3>Staying on</h3>
-          <p>A blocker that quietly stops is worse than none, because you think you're protected. We restart the phones, move between Wi-Fi and mobile data, leave them overnight, and check that protection is still running afterwards, or that the app says clearly when it isn't.</p>
-
-          <h3>Setting up</h3>
-          <p>The first minutes matter most. We go through the VPN permission request, picking a protection level and choosing an encrypted DNS provider on each device, and make sure every screen explains what it's asking for and why.</p>
-
-          <h3>Encrypted DNS on real networks</h3>
-          <p>Home Wi-Fi, mobile data, and networks with sign-in pages all behave differently. We're checking that lookups stay encrypted, that AshtaLok never falls back to plain DNS by itself, and that the opt-in warning is shown when someone switches plain DNS on.</p>
-
-          <h3>Fixing apps that break</h3>
-          <p>At stricter levels some apps will misbehave. We use the guided <b>Fix an app</b> check on the apps we use every day, and change it wherever it points at the wrong address or takes too many steps.</p>
-
-          <h3>The password manager and Autofill</h3>
-          <p>Android Autofill behaves differently between apps and browsers. We're filling logins across the phones to find the places it doesn't offer to fill, or fills the wrong field.</p>
-
-          <h3>Reading it comfortably</h3>
-          <p>Light and dark themes, large text, and screen readers on every main screen.</p>
-
-          <h2>What this does not cover</h2>
-          <p>Nothing here is a claim about a device we have not run it on. Real tablets, Chromebooks and TVs have not been tested yet.</p>
-
-          <h2>What comes after</h2>
-          <p>The browser extension for Chrome, Edge, Opera GX and Firefox has been built and tested. Android tablet layouts are ready, and testing on real tablets comes next. Desktop apps and iPhone come later.</p>
-
-          <h2>So, when?</h2>
-          <p>When the Android app passes these tests on the real phones. We'd rather give you no date than a wrong one. When it's released, it will be on the <a href="download.html">download page</a>, and this blog will say so.</p>
+          <p class="lead" style="margin:0 0 8px">AshtaLok for Android is not available to download yet. Here is what to know about its permissions, protection levels and everyday use.</p>
+          <h2>Use official downloads</h2>
+          <p>When AshtaLok is released, the <a href="download.html">download page</a> will link to the official app. Until then, there is no public download.</p>
+          <h2>Understand the VPN permission</h2>
+          <p>Android uses its VPN setting to let AshtaLok filter requests on your phone. Your traffic is not sent to an AshtaLok VPN server, and the setting does not change your location.</p>
+          <h2>Choose your protection level</h2>
+          <p>Balanced is a starting point for everyday use. Light allows more through; Strict blocks more and may affect how some apps work. You can change the level or pause protection from the app.</p>
+          <h2>Know when protection is on</h2>
+          <p>Check the protection status in AshtaLok, especially after restarting your phone or changing networks. Phone battery settings can affect apps that work in the background.</p>
+          <h2>If an app stops working</h2>
+          <p>Use <b>Fix an app</b> to review requests that were blocked while the problem occurred. Allow only what you need, and check whether the app works again.</p>
+          <h2>Keep your passwords safe</h2>
+          <p>The password vault stays on your phone. Choose a strong master password you can remember. Learn about storage, Autofill and recovery limits on the <a href="passwords.html">password manager page</a>.</p>
+          <h2>Find device support</h2>
+          <p>Supported devices and Android versions will be listed with the official release. See the <a href="android.html">Android page</a> for product information and the <a href="help.html">help center</a> for common questions.</p>
         </div></div></section>
 </article>
 </main>
