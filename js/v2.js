@@ -12,11 +12,16 @@
   document.addEventListener('DOMContentLoaded', function () {
     var modeBtn = document.querySelector('[data-mode]');
     if (!modeBtn) return;
-    var sync = function () { modeBtn.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false'); };
+    var turn = root.getAttribute('data-theme') === 'dark' ? 0.5 : 0;
+    var sync = function () {
+      modeBtn.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+      modeBtn.style.setProperty('--theme-turn', turn + 'turn');
+    };
     sync();
     modeBtn.addEventListener('click', function () {
       var dark = root.getAttribute('data-theme') !== 'dark';
       root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      turn += 0.5;
       try { localStorage.setItem('ashtalok-theme', dark ? 'dark' : 'light'); } catch (e) {}
       sync();
     });
